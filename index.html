@@ -31,8 +31,8 @@
 <div class="hero-art has-image" id="hero-art" aria-hidden="true"></div>
 </section>
 <section id="games" class="wrap section">
-<div class="section-head"><div><div class="eyebrow" data-k="games"></div><h2 data-k="gameTitle"></h2><p data-k="gameIntro"></p></div><button class="btn outline" id="all-top" data-k="allGames"></button></div>
-<div class="game-grid" id="game-grid"></div><div class="center"><button class="btn outline" id="all-bottom" data-k="allGames"></button></div>
+<div class="section-head"><div><div class="eyebrow" data-k="games"></div><h2 data-k="gameTitle"></h2><p data-k="gameIntro"></p></div><a class="btn outline" id="all-top" data-go="catalog" data-k="allGames"></a></div>
+<div class="game-grid" id="game-grid"></div><div class="center"><a class="btn outline" id="all-bottom" data-go="catalog" data-k="allGames"></a></div>
 </section>
 <section class="wrap section" id="friends">
 <div class="friends panel"><div><div class="eyebrow" data-k="friends"></div><h2 data-k="friendTitle"></h2><p data-k="friendIntro"></p><a class="btn primary" data-go="invite" data-k="invite"></a></div><div id="friend-items" class="friend-items"></div></div>
@@ -86,8 +86,18 @@ window.ASTRAPLAY_CONFIG = {
   brand: 'ASTRAPLAY',
   // Set the actual destinations supported by the existing Telegram Mini App.
   demo: true,
-  miniApp: '',
-  links: { free: '', invite: '', tournaments: '', ranking: '', catalog: '', support: '', rules: '', terms: '', privacy: '' },
+  miniApp: 'https://t.me/astraplaybot',
+  links: {
+    free: 'https://t.me/astraplaybot',
+    invite: 'https://t.me/astraplaybot',
+    tournaments: 'https://t.me/astraplaybot',
+    ranking: 'https://t.me/astraplaybot',
+    catalog: 'https://t.me/astraplaybot',
+    support: 'https://t.me/astraplaybot',
+    rules: 'https://t.me/astraplaybot',
+    terms: 'https://t.me/astraplaybot',
+    privacy: 'https://t.me/astraplaybot'
+  },
   startParams: { free: '', invite: '', tournaments: '', ranking: '', catalog: '' },
   games: {},
   // Link to real gameplay or card screenshots when available.
@@ -271,16 +281,20 @@ function startLink(param) {
   return url;
 }
 
+function botLink() {
+  return secureUrl(config.miniApp, true);
+}
+
 function destination(action, game = {}) {
   if (action === 'game') {
     const gameRoute = config.games?.[game.id] ?? {};
-    return secureUrl(gameRoute.url || game.url, true) || startLink(gameRoute.startParam || game.startParam);
+    return secureUrl(gameRoute.url || game.url, true) || startLink(gameRoute.startParam || game.startParam) || botLink();
   }
   const appAction = ['free', 'invite', 'tournaments', 'ranking', 'catalog'].includes(action);
   const direct = secureUrl(config.links?.[action], appAction);
   if (direct) return direct;
-  if (action === 'support') return secureUrl(config.operator?.email ? 'mailto:' + config.operator.email : '');
-  return appAction ? startLink(config.startParams?.[action]) : null;
+  if (action === 'support') return secureUrl(config.operator?.email ? 'mailto:' + config.operator.email : '') || botLink();
+  return (appAction ? startLink(config.startParams?.[action]) : null) || botLink();
 }
 
 function localized(value) {
@@ -385,9 +399,8 @@ function renderTournaments(items) {
     card.append(element('h3', '', title), dl);
     if (item.demo) {
       card.append(element('p', 'demo-info', tr('demoEvent')));
-    } else {
-      card.append(actionButton(tr('tournamentCta'), secureUrl(item.url, true) || startLink(item.startParam)));
     }
+    card.append(actionButton(tr('tournamentCta'), secureUrl(item.url, true) || startLink(item.startParam) || botLink()));
     return card;
   }).filter(Boolean);
   if (!cards.length) return tournamentStatus(tr('tournamentUnavailable'));
@@ -579,9 +592,6 @@ $('#rank-game').addEventListener('change', (event) => {
   selectedRankGame = event.target.value;
   loadRanking();
 });
-for (const selector of ['#all-top', '#all-bottom']) {
-  $(selector).addEventListener('click', renderCatalog);
-}
 dialog.addEventListener('close', () => { activeDialog = undefined; });
 const hero = $('.hero');
 const sticky = $('#sticky');
