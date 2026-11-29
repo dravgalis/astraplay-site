@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c0917">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2909084916137033');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2909084916137033&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
 <meta name="description" content="Дурак, нарды, морской бой и другие любимые игры в Telegram.">
 <title>ASTRAPLAY — Игры в Telegram</title>
 <style>
@@ -316,12 +334,27 @@ function unavailable() {
   showDialog(tr('unavailable'), (body) => body.append(element('p', '', tr('connect'))));
 }
 
+function trackTelegramLead() {
+  if (typeof fbq === 'function') fbq('track', 'Lead');
+}
+
+function isTelegramUrl(url) {
+  return Boolean(url && url.protocol === 'https:' && (url.hostname === 't.me' || url.hostname === 'telegram.me'));
+}
+
 function link(node, url) {
   node.href = url ? url.href : '#dialog';
-  node.onclick = url ? null : (event) => {
-    event.preventDefault();
-    unavailable();
-  };
+  if (url && isTelegramUrl(url)) {
+    node.rel = 'noopener noreferrer';
+    node.onclick = () => { trackTelegramLead(); };
+  } else if (url) {
+    node.onclick = null;
+  } else {
+    node.onclick = (event) => {
+      event.preventDefault();
+      unavailable();
+    };
+  }
   return node;
 }
 
@@ -630,6 +663,14 @@ function renderHeroMedia() {
 renderHeroMedia();
 renderLanguage();
 updateSticky();
+document.addEventListener('click', (event) => {
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || anchor.onclick) return;
+  try {
+    const url = new URL(anchor.getAttribute('href'), location.href);
+    if (isTelegramUrl(url)) trackTelegramLead();
+  } catch {}
+}, true);
 </script>
 
 </body>
