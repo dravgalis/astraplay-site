@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0917">
+<meta name="description" content="Досторуң менен сүйүктүү оюндарыңды ойно! Нарда, «Дурак» жана «Таш, кайчы, кагаз» — Telegram аркылуу. Акысыз.">
+<title>ASTRAPLAY — Достор менен акысыз оюндар</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2909084916137033');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2909084916137033&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0917;--surface:#161124;--surface2:#1b142d;--line:#302642;
+  --text:#f7f3ff;--muted:#bdb3cf;--accent:#ae8aff;--button:#c0a3ff;--ink:#18072c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Inter",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+p{color:var(--muted);margin:.65rem 0 0}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:850}
+h2{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800}
+h3{font-size:1.25rem}
+em{color:var(--accent);font-style:normal}
+.wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+.header{position:sticky;inset:0 0 auto;z-index:5;background:#0c0917ec;backdrop-filter:blur(16px);border-bottom:1px solid #251a36}
+.header-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:22px;font-weight:900;letter-spacing:-.05em}
+.brand-icon{display:grid;place-items:center;background:#b892ff;color:#180929;width:30px;height:30px;border-radius:9px;font-size:20px;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;padding:12px 18px;min-height:46px;font-weight:700}
+.btn.primary{background:var(--button);color:var(--ink)}
+.btn.outline{background:transparent;border-color:var(--line);color:var(--text)}
+.btn.small{min-height:36px;padding:8px 14px;font-size:.9rem}
+.btn:hover{filter:brightness(1.05)}
+.plane{transform:translateY(1px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.84rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:42px 0 18px;min-height:68vh}
+.hero-copy>p:not(.fine){margin:16px 0 22px;font-size:1.05rem;max-width:34ch}
+.fine{font-size:.9rem;color:#9d93b4}
+.hero-art{position:relative;min-height:320px;border-radius:28px;border:1px solid var(--line);overflow:hidden;background:
+  radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--glow,#8c4be5) 45%,transparent),transparent 55%),
+  linear-gradient(160deg,var(--surface),var(--bg));
+  display:grid;place-items:center;isolation:isolate}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0c0917cc 100%);pointer-events:none}
+.hero-stage{position:relative;z-index:1;text-align:center;padding:24px}
+.hero-stage .icon{font-size:clamp(4.5rem,16vw,7rem);line-height:1;filter:drop-shadow(0 18px 30px #0008)}
+.hero-stage .label{margin-top:14px;font-size:1.15rem;font-weight:800}
+.hero-stage .hint{margin-top:6px;color:var(--muted);font-size:.95rem}
+.section{padding:34px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.game-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:100%}
+.game-card.is-focus{border-color:#8d6ad8;box-shadow:0 0 0 1px #8d6ad855}
+.game-art{height:150px;display:grid;place-items:center;position:relative;background:
+  radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--glow) 50%,transparent),transparent 60%),
+  linear-gradient(160deg,var(--bg-tone),var(--surface2))}
+.game-art span{font-size:4.2rem;line-height:1;filter:drop-shadow(0 10px 18px #0007)}
+.game-card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game-card-body p{margin:0;font-size:.95rem}
+.game-card-body .btn{margin-top:auto;width:100%}
+.center{display:flex;justify-content:center;margin-top:18px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#2a1b45;color:var(--accent);margin-bottom:12px}
+.invite{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot{min-height:150px;border-radius:18px;border:1px dashed #4a3a66;background:
+  linear-gradient(160deg,var(--surface2),#120e1f);display:flex;flex-direction:column;justify-content:end;padding:14px;color:var(--muted);font-size:.9rem}
+.shot strong{color:var(--text);font-size:1rem;margin-bottom:4px}
+.final{text-align:center;padding:34px 22px}
+.final p{max-width:42ch;margin-inline:auto}
+.final .btn{margin-top:18px}
+.footer{border-top:1px solid #251a36;padding:28px 0 96px;color:var(--muted);font-size:.92rem}
+.footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sticky{display:none}
+.more[hidden]{display:none}
+.more .game-grid{margin-top:8px}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:28px}
+  .hero-art{min-height:250px}
+  .game-grid,.step-grid{grid-template-columns:1fr;gap:10px}
+  .invite{grid-template-columns:1fr}
+  .section-head{flex-direction:column;align-items:start}
+}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 28px)}
+  .header-inner{min-height:58px}
+  .brand{font-size:18px}
+  .sticky:not([hidden]){display:block;position:fixed;z-index:4;inset:auto 0 0;padding:8px 14px max(8px,env(safe-area-inset-bottom));background:#0c0917f0;border-top:1px solid var(--line)}
+  .sticky .btn{width:100%}
+  .footer{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="ASTRAPLAY"><span class="brand-icon">✦</span><span>ASTRAPLAY</span></a>
+    <a class="btn small primary" data-tg data-source="header">Telegram'да ойноо</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span>✦</span> <span>Достор менен акысыз оюндар</span></div>
+      <h1 id="hero-title">Досторуң менен сүйүктүү оюндарыңды ойно!</h1>
+      <p id="hero-text">Нарда, «Дурак» жана «Таш, кайчы, кагаз» — Telegram аркылуу. Оюнду танда, досуңду чакыр да, акысыз ойной башта.</p>
+      <a class="btn primary" data-tg data-source="hero"><span class="plane" aria-hidden="true">➤</span><span>Акысыз ойноо</span></a>
+      <p class="fine">Telegram аккаунту керек.</p>
+    </div>
+    <div class="hero-art" id="hero-art" style="--glow:#8c4be5">
+      <div class="hero-stage">
+        <div class="icon" id="hero-icon">🎲</div>
+        <div class="label" id="hero-label">Достор менен оюн</div>
+        <div class="hint" id="hero-hint">Акысыз режим · Telegram Mini App</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" class="wrap section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Оюндар</div>
+        <h2>Үч классикалык оюн</h2>
+        <p>Ставкасыз, казиносуз — жөн гана достор менен акысыз партия.</p>
+      </div>
+    </div>
+    <div class="game-grid" id="game-grid"></div>
+    <div class="center">
+      <button class="btn outline" id="toggle-more" type="button">Бардык оюндарды көрүү</button>
+    </div>
+    <div class="more" id="more-games" hidden>
+      <div class="game-grid" id="more-grid"></div>
+    </div>
+  </section>
+
+  <section id="start" class="wrap section">
+    <div class="eyebrow">Кантип баштоо керек</div>
+    <h2>Үч кадам — биринчи партияга чейин</h2>
+    <div class="step-grid">
+      <article class="step"><b>1</b><h3>Telegram'ды ач</h3><p>«Акысыз ойноо» баскычын басып, ASTRAPLAY колдонмосуна өт.</p></article>
+      <article class="step"><b>2</b><h3>Акысыз режимди танда</h3><p>Оюнду ачып, акысыз режимди танда — кошумча төлөмсүз.</p></article>
+      <article class="step"><b>3</b><h3>Досуңду чакыр</h3><p>Чакырууну жөнөт же атаандаш таап, биринчи партияны башта.</p></article>
+    </div>
+    <a class="btn outline" href="#games">Оюнду тандоо</a>
+  </section>
+
+  <section id="invite" class="wrap section">
+    <div class="invite">
+      <div class="panel">
+        <div class="eyebrow">Достор менен кантип ойноо керек</div>
+        <h2>Чакыруу жөнөт — бирге ойногула</h2>
+        <p>Оюндун ичинен досуңа шилтеме жөнөт. Ал Telegram аркылуу кошулуп, биргелешип ойной баштайсыңар.</p>
+        <p>Ылайыктуу: үй-бүлө, достор, кесиптештер — каалаган убакта кыска матч.</p>
+        <a class="btn primary" data-tg data-source="invite" style="margin-top:18px">Досту чакыруу</a>
+      </div>
+      <div class="shots" aria-hidden="true">
+        <div class="shot"><strong>1. Оюнду ач</strong>Акысыз режимди танда</div>
+        <div class="shot"><strong>2. Чакыруу жөнөт</strong>Досуңа Telegram аркылуу</div>
+        <div class="shot"><strong>3. Кошулуу</strong>Бирге партияны баштагыла</div>
+        <div class="shot"><strong>4. Кайра ойногула</strong>Реванш — бир басуу менен</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="final panel">
+      <span class="eyebrow">ASTRAPLAY</span>
+      <h2>Кийинки партияң досуң менен башталсын</h2>
+      <p>Оюнду танда, акысыз режимге өт жана Telegram аркылуу биринчи матчыңды башта.</p>
+      <a class="btn primary" data-tg data-source="final">Акысыз ойноо</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href="#home"><span class="brand-icon">✦</span><span>ASTRAPLAY</span></a>
+      <p>Достор менен классикалык оюндар Telegram'da. Акысыз режим.</p>
+    </div>
+    <div>
+      <p>Кыргызстан · акысыз оюндар · казино эмес</p>
+      <p><a data-tg data-source="footer">t.me/astraplaybot</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" hidden>
+  <a class="btn primary" data-tg data-source="sticky">Акысыз ойноо</a>
+</div>
+
+<script>
+const BOT = 'https://t.me/astraplaybot?start=src_test_kg';
+
+const GAMES = {
+  backgammon: {
+    id: 'backgammon',
+    icon: '🎲',
+    glow: '#b76437',
+    bg: '#4d281f',
+    name: 'Нарда',
+    text: 'Жүрүштөрдү эсептеп, таштарыңды жеңишке жеткир. Досуң менен акысыз партия.',
+    heroTitle: 'Досторуң менен нарда ойно!',
+    heroText: 'Нарда — Telegram аркылуу. Оюнду ач, досуңду чакыр да, акысыз ойной башта.',
+    heroHint: 'Нарда · акысыз режим'
+  },
+  durak: {
+    id: 'durak',
+    icon: '🂡',
+    glow: '#8c4be5',
+    bg: '#2b164f',
+    name: 'Дурак',
+    text: 'Жүрүштөрдү ойлоп жаса, козирлерди сакта жана карта оюнунда жең. Досуң менен акысыз.',
+    heroTitle: 'Досторуң менен «Дурак» ойно!',
+    heroText: '«Дурак» — Telegram аркылуу. Оюнду ач, досуңду чакыр да, акысыз ойной башта.',
+    heroHint: 'Дурак · акысыз режим'
+  },
+  rps: {
+    id: 'rps',
+    icon: '✂️',
+    glow: '#a93373',
+    bg: '#4b1b3b',
+    name: 'Таш, кайчы, кагаз',
+    text: 'Тандоону алдын ала таап, тез раунддарда досуң менен ойно. Акысыз жана жөнөкөй.',
+    heroTitle: 'Досторуң менен «Таш, кайчы, кагаз» ойно!',
+    heroText: 'Цуефа — Telegram аркылуу. Оюнду ач, досуңду чакыр да, акысыз ойной башта.',
+    heroHint: 'Таш, кайчы, кагаз · акысыз режим'
+  }
+};
+
+const PRIMARY = ['backgammon', 'durak', 'rps'];
+const EXTRA = [
+  {
+    id: 'battleship',
+    icon: '🚢',
+    glow: '#3576ac',
+    bg: '#122d51',
+    name: 'Деңиз согушу',
+    text: 'Кемелериңди жайгаштырып, досуңдун флотун тап. Акысыз режим.'
+  }
+];
+
+const params = new URLSearchParams(location.search);
+const focusId = ['backgammon', 'durak', 'rps'].includes(params.get('game')) ? params.get('game') : null;
+const focus = focusId ? GAMES[focusId] : null;
+
+function trackLead() {
+  if (typeof fbq === 'function') fbq('track', 'Lead');
+}
+
+function bindTelegramLinks() {
+  document.querySelectorAll('[data-tg]').forEach((node) => {
+    node.href = BOT;
+    node.rel = 'noopener noreferrer';
+    node.onclick = () => trackLead();
+  });
+}
+
+function card(game, focused = false) {
+  const article = document.createElement('article');
+  article.className = 'game-card' + (focused ? ' is-focus' : '');
+  article.innerHTML = `
+    <div class="game-art" style="--glow:${game.glow};--bg-tone:${game.bg}"><span aria-hidden="true">${game.icon}</span></div>
+    <div class="game-card-body">
+      <h3>${game.name}</h3>
+      <p>${game.text}</p>
+      <a class="btn outline" data-tg data-source="game-${game.id}">Оюнду ачуу</a>
+    </div>`;
+  return article;
+}
+
+function renderGames() {
+  const order = focusId ? [focusId, ...PRIMARY.filter((id) => id !== focusId)] : PRIMARY;
+  const grid = document.getElementById('game-grid');
+  grid.replaceChildren(...order.map((id) => card(GAMES[id], id === focusId)));
+  document.getElementById('more-grid').replaceChildren(...EXTRA.map((game) => card(game)));
+}
+
+function renderHero() {
+  const art = document.getElementById('hero-art');
+  if (!focus) {
+    document.getElementById('hero-icon').textContent = '🎲';
+    document.getElementById('hero-label').textContent = 'Достор менен оюн';
+    document.getElementById('hero-hint').textContent = 'Акысыз режим · Telegram Mini App';
+    art.style.setProperty('--glow', '#8c4be5');
+    return;
+  }
+  document.getElementById('hero-title').textContent = focus.heroTitle;
+  document.getElementById('hero-text').textContent = focus.heroText;
+  document.getElementById('hero-icon').textContent = focus.icon;
+  document.getElementById('hero-label').textContent = focus.name;
+  document.getElementById('hero-hint').textContent = focus.heroHint;
+  art.style.setProperty('--glow', focus.glow);
+  document.title = `ASTRAPLAY — ${focus.name} · акысыз`;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.content = focus.heroText;
+}
+
+document.getElementById('toggle-more').addEventListener('click', () => {
+  const box = document.getElementById('more-games');
+  const open = box.hidden;
+  box.hidden = !open;
+  document.getElementById('toggle-more').textContent = open ? 'Жашыруу' : 'Бардык оюндарды көрүү';
+});
+
+const hero = document.querySelector('.hero');
+const sticky = document.getElementById('sticky');
+const updateSticky = () => {
+  sticky.hidden = hero.getBoundingClientRect().bottom > document.querySelector('.header').offsetHeight;
+};
+window.addEventListener('scroll', updateSticky, {passive: true});
+window.addEventListener('resize', updateSticky);
+
+renderHero();
+renderGames();
+bindTelegramLinks();
+updateSticky();
+</script>
+</body>
+</html>
