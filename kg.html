@@ -61,19 +61,21 @@ em{color:var(--accent);font-style:normal}
   radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--glow,#8c4be5) 45%,transparent),transparent 55%),
   linear-gradient(160deg,var(--surface),var(--bg));
   display:grid;place-items:center;isolation:isolate}
-.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0c0917cc 100%);pointer-events:none}
-.hero-stage{position:relative;z-index:1;text-align:center;padding:24px}
-.hero-stage .icon{font-size:clamp(4.5rem,16vw,7rem);line-height:1;filter:drop-shadow(0 18px 30px #0008)}
-.hero-stage .label{margin-top:14px;font-size:1.15rem;font-weight:800}
-.hero-stage .hint{margin-top:6px;color:var(--muted);font-size:.95rem}
+.hero-art.has-media{background:#120e1f}
+.hero-art.has-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0c0917d8 100%);pointer-events:none;z-index:1}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+.hero-caption{position:absolute;left:18px;right:18px;bottom:16px;z-index:2}
+.hero-caption .label{font-size:1.15rem;font-weight:800}
+.hero-caption .hint{margin-top:4px;color:#d8d0ea;font-size:.95rem}
 .section{padding:34px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
 .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .game-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:100%}
 .game-card.is-focus{border-color:#8d6ad8;box-shadow:0 0 0 1px #8d6ad855}
-.game-art{height:150px;display:grid;place-items:center;position:relative;background:
+.game-art{height:168px;display:grid;place-items:center;position:relative;overflow:hidden;background:
   radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--glow) 50%,transparent),transparent 60%),
   linear-gradient(160deg,var(--bg-tone),var(--surface2))}
+.game-art img{width:100%;height:100%;object-fit:cover;display:block}
 .game-art span{font-size:4.2rem;line-height:1;filter:drop-shadow(0 10px 18px #0007)}
 .game-card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .game-card-body p{margin:0;font-size:.95rem}
@@ -85,9 +87,11 @@ em{color:var(--accent);font-style:normal}
 .invite{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.shot{min-height:150px;border-radius:18px;border:1px dashed #4a3a66;background:
-  linear-gradient(160deg,var(--surface2),#120e1f);display:flex;flex-direction:column;justify-content:end;padding:14px;color:var(--muted);font-size:.9rem}
-.shot strong{color:var(--text);font-size:1rem;margin-bottom:4px}
+.shot{min-height:150px;border-radius:18px;border:1px solid var(--line);background:
+  linear-gradient(160deg,var(--surface2),#120e1f);display:flex;flex-direction:column;justify-content:end;padding:14px;color:var(--muted);font-size:.9rem;position:relative;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.shot strong,.shot span{position:relative;z-index:1}
+.shot strong{color:var(--text);font-size:1rem;margin-bottom:4px;display:block}
 .final{text-align:center;padding:34px 22px}
 .final p{max-width:42ch;margin-inline:auto}
 .final .btn{margin-top:18px}
@@ -130,9 +134,9 @@ em{color:var(--accent);font-style:normal}
       <a class="btn primary" data-tg data-source="hero"><span class="plane" aria-hidden="true">➤</span><span>Акысыз ойноо</span></a>
       <p class="fine">Telegram аккаунту керек.</p>
     </div>
-    <div class="hero-art" id="hero-art" style="--glow:#8c4be5">
-      <div class="hero-stage">
-        <div class="icon" id="hero-icon">🎲</div>
+    <div class="hero-art has-media" id="hero-art" style="--glow:#8c4be5">
+      <img id="hero-image" src="assets/kg-backgammon.jpg" alt="">
+      <div class="hero-caption">
         <div class="label" id="hero-label">Достор менен оюн</div>
         <div class="hint" id="hero-hint">Акысыз режим · Telegram Mini App</div>
       </div>
@@ -177,10 +181,10 @@ em{color:var(--accent);font-style:normal}
         <a class="btn primary" data-tg data-source="invite" style="margin-top:18px">Досту чакыруу</a>
       </div>
       <div class="shots" aria-hidden="true">
-        <div class="shot"><strong>1. Оюнду ач</strong>Акысыз режимди танда</div>
-        <div class="shot"><strong>2. Чакыруу жөнөт</strong>Досуңа Telegram аркылуу</div>
-        <div class="shot"><strong>3. Кошулуу</strong>Бирге партияны баштагыла</div>
-        <div class="shot"><strong>4. Кайра ойногула</strong>Реванш — бир басуу менен</div>
+        <div class="shot"><img src="assets/kg-durak.jpg" alt=""><strong>1. Оюнду ач</strong><span>Акысыз режимди танда</span></div>
+        <div class="shot"><img src="assets/kg-backgammon.jpg" alt=""><strong>2. Чакыруу жөнөт</strong><span>Досуңа Telegram аркылуу</span></div>
+        <div class="shot"><img src="assets/kg-rps.jpg" alt=""><strong>3. Кошулуу</strong><span>Бирге партияны баштагыла</span></div>
+        <div class="shot"><img src="assets/kg-battleship.jpg" alt=""><strong>4. Кайра ойногула</strong><span>Реванш — бир басуу менен</span></div>
       </div>
     </div>
   </section>
@@ -219,6 +223,7 @@ const GAMES = {
   backgammon: {
     id: 'backgammon',
     icon: '🎲',
+    image: 'assets/kg-backgammon.jpg',
     glow: '#b76437',
     bg: '#4d281f',
     name: 'Нарда',
@@ -230,6 +235,7 @@ const GAMES = {
   durak: {
     id: 'durak',
     icon: '🂡',
+    image: 'assets/kg-durak.jpg',
     glow: '#8c4be5',
     bg: '#2b164f',
     name: 'Дурак',
@@ -241,6 +247,7 @@ const GAMES = {
   rps: {
     id: 'rps',
     icon: '✂️',
+    image: 'assets/kg-rps.jpg',
     glow: '#a93373',
     bg: '#4b1b3b',
     name: 'Таш, кайчы, кагаз',
@@ -256,6 +263,7 @@ const EXTRA = [
   {
     id: 'battleship',
     icon: '🚢',
+    image: 'assets/kg-battleship.jpg',
     glow: '#3576ac',
     bg: '#122d51',
     name: 'Деңиз согушу',
@@ -282,8 +290,11 @@ function bindTelegramLinks() {
 function card(game, focused = false) {
   const article = document.createElement('article');
   article.className = 'game-card' + (focused ? ' is-focus' : '');
+  const media = game.image
+    ? `<img src="${game.image}" alt="${game.name}">`
+    : `<span aria-hidden="true">${game.icon}</span>`;
   article.innerHTML = `
-    <div class="game-art" style="--glow:${game.glow};--bg-tone:${game.bg}"><span aria-hidden="true">${game.icon}</span></div>
+    <div class="game-art" style="--glow:${game.glow};--bg-tone:${game.bg}">${media}</div>
     <div class="game-card-body">
       <h3>${game.name}</h3>
       <p>${game.text}</p>
@@ -301,19 +312,16 @@ function renderGames() {
 
 function renderHero() {
   const art = document.getElementById('hero-art');
-  if (!focus) {
-    document.getElementById('hero-icon').textContent = '🎲';
-    document.getElementById('hero-label').textContent = 'Достор менен оюн';
-    document.getElementById('hero-hint').textContent = 'Акысыз режим · Telegram Mini App';
-    art.style.setProperty('--glow', '#8c4be5');
-    return;
-  }
+  const image = document.getElementById('hero-image');
+  const active = focus || GAMES.backgammon;
+  image.src = active.image;
+  image.alt = active.name;
+  document.getElementById('hero-label').textContent = focus ? focus.name : 'Достор менен оюн';
+  document.getElementById('hero-hint').textContent = focus ? focus.heroHint : 'Акысыз режим · Telegram Mini App';
+  art.style.setProperty('--glow', active.glow);
+  if (!focus) return;
   document.getElementById('hero-title').textContent = focus.heroTitle;
   document.getElementById('hero-text').textContent = focus.heroText;
-  document.getElementById('hero-icon').textContent = focus.icon;
-  document.getElementById('hero-label').textContent = focus.name;
-  document.getElementById('hero-hint').textContent = focus.heroHint;
-  art.style.setProperty('--glow', focus.glow);
   document.title = `ASTRAPLAY — ${focus.name} · акысыз`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.content = focus.heroText;
